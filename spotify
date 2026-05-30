@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spotify Love</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family: Arial, Helvetica, sans-serif;
+
+      /* Fondo amarillo con fade rosa */
+      background: linear-gradient(
+        180deg,
+        #ffe96e 0%,
+        #ffd86f 35%,
+        #ffb0d9 100%
+      );
+    }
+
+    .container{
+      position:relative;
+      width:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* Foto */
+    .photo{
+      width:85vw;
+      max-width:340px;
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+      position:relative;
+      z-index:2;
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .photo:hover{
+      transform:scale(1.03);
+    }
+
+    .photo img{
+      width:100%;
+      display:block;
+    }
+
+    /* Corazones */
+    .heart{
+      position:absolute;
+      color:#ff4f9a;
+      font-size:22px;
+      animation: hearts 6s linear infinite;
+      opacity:0.8;
+    }
+
+    .heart:nth-child(1){
+      left:10%;
+      animation-delay:0s;
+    }
+
+    .heart:nth-child(2){
+      left:25%;
+      animation-delay:1s;
+      font-size:30px;
+    }
+
+    .heart:nth-child(3){
+      left:50%;
+      animation-delay:2s;
+    }
+
+    .heart:nth-child(4){
+      left:75%;
+      animation-delay:3s;
+      font-size:28px;
+    }
+
+    .heart:nth-child(5){
+      left:90%;
+      animation-delay:4s;
+    }
+
+    @keyframes hearts{
+      0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+      }
+
+      20%{
+        opacity:0.9;
+      }
+
+      100%{
+        transform:translateY(-120vh) scale(1.2);
+        opacity:0;
+      }
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    .text{
+      position:absolute;
+      bottom:40px;
+      width:100%;
+      text-align:center;
+      color:white;
+      font-size:20px;
+      font-weight:bold;
+      text-shadow:0 2px 10px rgba(0,0,0,0.3);
+      padding:0 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Corazones -->
+  <div class="heart">❤</div>
+  <div class="heart">❤</div>
+  <div class="heart">❤</div>
+  <div class="heart">❤</div>
+  <div class="heart">❤</div>
+
+  <div class="container">
+
+    <!-- Imagen clickeable -->
+    <a 
+      class="photo"
+      href="https://open.spotify.com/playlist/4nlLxMaoq90vIWW40IkJLs?si=NWgwK0q4QPyTyoFyQekCPg&pi=nV8YozPzSx2sx"
+      target="_blank"
+    >
+      <img src="EE194088-8CA3-416B-B391-B77FF21424FE.jpeg" alt="Foto romántica">
+    </a>
+
+  </div>
+
+  <div class="text">
+    Toca la foto ♡
+  </div>
+
+</body>
+</html>
